@@ -6,18 +6,18 @@
 
 ## Features
 
-- Ten-question quiz scored across five dimensions: attention span, memory recall, focus control, dopamine dependency and mental fatigue
-- Brain Rot Score (10 to 40) and Brain Rot Index: `(40 - score) × 2.5` %
-- Result tiers with a roast, meme and auto-generated poem for each
-- Per-result chart rendered server-side with Matplotlib
-- Sound effects and animated, game-like UI
+- Ten questions drawn at random from a pool of 40, scored across five dimensions: attention span, memory recall, focus control, dopamine dependency and mental fatigue
+- Each answer scores 1 to 4; the 10 to 40 total is scaled to 100 and turned into a Brain Rot % (0% = perfect focus)
+- Result tier with a roast, meme and auto-generated poem
+- Per-result chart rendered server-side with Matplotlib, plus a top-10 leaderboard
+- Sound effects and an animated, game-like UI
 
-| Score | Result |
+| Brain Rot % | Result |
 |---|---|
-| 10–18 | Brainrot Zombie |
-| 19–26 | Reels Warrior |
-| 27–34 | Balanced Human |
-| 35–40 | Sigma Focus God |
+| 0–25 | Sigma Focus God |
+| 26–50 | Balanced Human |
+| 51–75 | Reels Warrior |
+| 76–100 | Brainrot Zombie |
 
 ## Tech stack
 
@@ -29,7 +29,7 @@ Python · Flask · NumPy · pandas · Matplotlib · HTML / CSS / JavaScript · G
 Browser (templates/, static/js/main.js)
    │  answers (A–D → 1–4 points)
    ▼
-Flask (app.py) ── ResultAnalyzer: totals, scaling, tier lookup (data/score_config.json)
+Flask (app.py) ── ResultAnalyzer: totals, scaling to 100, tier lookup (data/score_config.json)
    │             ── questions, memes, roasts from data/*.json
    ▼
 Matplotlib chart (static/charts/) + result JSON ──▶ result screen
